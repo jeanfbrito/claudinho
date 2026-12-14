@@ -48,6 +48,7 @@ _claudinho_file() { emulate -L zsh; printf '%s' "$CLAUDINHO_DIR/providers/$1.env
 # A provider name is a file name: letters, digits, dot, dash, underscore.
 _claudinho_valid() {
   emulate -L zsh
+  local LC_ALL=C  # in other locales A-Z also matches letters such as é
   if [[ ! "$1" =~ '^[A-Za-z0-9_-][A-Za-z0-9._-]*$' ]]; then
     echo "claudinho: bad provider name '$1'. Use letters, digits, '.', '-' or '_'." >&2
     return 1
