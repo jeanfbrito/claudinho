@@ -4,7 +4,7 @@ set -e
 here="$(cd "$(dirname "$0")" && pwd)"
 line="source \"$here/claudinho.zsh\""
 rc="$HOME/.zshrc"
-dir="$HOME/.config/claudinho"
+dir="${CLAUDINHO_DIR:-$HOME/.config/claudinho}"
 
 if ! grep -qF "$line" "$rc" 2>/dev/null; then
   printf '\n# claudinho: Claude Code on a switchable model provider\n%s\n' "$line" >> "$rc"
